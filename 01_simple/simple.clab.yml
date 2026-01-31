@@ -1,0 +1,17 @@
+name: simple_bgp
+
+topology:
+  kinds:
+    cisco_iol:
+      image: vrnetlab/cisco_iol:17.16.01a
+  nodes:
+    rt1:
+      kind: cisco_iol
+      startup-config: config/rt1.partial.txt
+    rt2:
+      kind: cisco_iol
+      startup-config: config/rt2.partial.txt
+
+  links:
+    - endpoints: ["rt1:Ethernet0/1", "rt2:Ethernet0/1"]
+      ipv4: ["192.168.1.1/24", "192.168.1.2/24"]
